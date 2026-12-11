@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Noah Mills | IT and security, St. Louis</title>
-<meta name="description" content="Noah Mills, St. Louis. Tools for access reviews and rules that stop AI agents from leaking patient data. Finishing a B.S. in IT at WGU in December 2026. Security+, Network+, A+, Project+.">
-<meta name="theme-color" content="#0d0d0e">
+<meta name="description" content="Noah Mills, St. Louis. Home labs for help desk, Active Directory and detection work, written up with real evidence. Finishing a B.S. in IT at WGU in December 2026. Security+, Network+, A+, Project+.">
+<meta name="theme-color" content="#0e0e0f">
 <meta property="og:title" content="Noah Mills | IT and security">
-<meta property="og:description" content="Access review tools and guardrails for AI agents, built on made-up clinic data. St. Louis.">
+<meta property="og:description" content="Help desk, Active Directory and detection labs, written up with real evidence. St. Louis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itsnmills.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0e'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23ff6a33'/%3E%3Ctext x='15' y='22' font-family='Arial,sans-serif' font-weight='bold' font-size='13' fill='%23ebe8e1' text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
   (function () {
     try { var t = localStorage.getItem('nm-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -22,166 +22,190 @@
 </script>
 <style>
   :root {
-    --bg: #0d0d0e;
-    --bg-1: #131315;
-    --card: transparent;
+    --bg: #0e0e0f;
     --line: rgba(255,255,255,.09);
     --line-2: rgba(255,255,255,.18);
-    --ink: #ebe8e1;
-    --ink-2: rgba(235,232,225,.72);
-    --ink-3: rgba(235,232,225,.46);
+    --ink: #efece6;
+    --ink-2: rgba(239,236,230,.72);
+    --ink-3: rgba(239,236,230,.5);
     --accent: #ff6a33;
     --accent-ink: #ff8a5c;
-    --accent-soft: rgba(255,106,51,.14);
-    --ok: #4bc79a;
-    --ok-soft: rgba(75,199,154,.12);
-    --bad: #ff6666;
-    --bad-soft: rgba(255,102,102,.12);
     --sans: "Geist", -apple-system, "Helvetica Neue", Arial, sans-serif;
     --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
     color-scheme: dark;
   }
   [data-theme="light"] {
-    --bg: #f5f3ee;
-    --bg-1: #ece9e1;
-    --line: rgba(20,18,12,.11);
-    --line-2: rgba(20,18,12,.22);
-    --ink: #16150f;
-    --ink-2: rgba(22,21,15,.74);
-    --ink-3: rgba(22,21,15,.5);
+    --bg: #f7f5f0;
+    --line: rgba(20,18,12,.1);
+    --line-2: rgba(20,18,12,.2);
+    --ink: #15140f;
+    --ink-2: rgba(21,20,15,.72);
+    --ink-3: rgba(21,20,15,.52);
     --accent: #c9400f;
     --accent-ink: #b23609;
-    --accent-soft: rgba(201,64,15,.1);
-    --ok: #12805c;
-    --ok-soft: rgba(18,128,92,.1);
-    --bad: #c62828;
-    --bad-soft: rgba(198,40,40,.09);
     color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg); color: var(--ink); font-family: var(--sans);
-    font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration-color: var(--line-2); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  a:hover { text-decoration-color: var(--accent); color: var(--accent-ink); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-color: var(--line-2); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   .sr-only { position: absolute; left: -9999px; }
-  .sr-only:focus { left: 12px; top: 12px; background: var(--ink); color: var(--bg); padding: 8px 12px; z-index: 9; }
+  .sr-only:focus { left: 12px; top: 12px; background: var(--ink); color: var(--bg); padding: 8px 12px; z-index: 20; }
+  .wrap { width: min(1040px, calc(100% - 40px)); margin: 0 auto; }
 
-  .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
-  .col { max-width: 40rem; }
-
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
-  .top .home { font-weight: 500; text-decoration: none; }
-  .top nav { display: flex; align-items: center; gap: 22px; font-size: 15px; color: var(--ink-2); }
-  .top nav a { text-decoration: none; }
+  /* header */
+  .bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .home { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .top nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+  .top nav a { text-decoration: none; color: var(--ink-2); }
   .top nav a:hover { color: var(--ink); }
-  #themeBtn { background: none; border: 1px solid var(--line); color: var(--ink-2); border-radius: 6px; width: 32px; height: 32px; cursor: pointer; display: grid; place-items: center; }
-  #themeBtn:hover { border-color: var(--line-2); color: var(--ink); }
-  #themeBtn svg { width: 16px; height: 16px; }
-  @media (max-width: 600px) { .top nav a.opt { display: none; } }
+  #themeBtn { background: none; border: 0; color: var(--ink-2); width: 28px; height: 28px; cursor: pointer; display: grid; place-items: center; }
+  #themeBtn:hover { color: var(--ink); }
+  #themeBtn svg { width: 17px; height: 17px; }
+  @media (max-width: 560px) { .top nav { gap: 18px; } .top nav a.opt { display: none; } }
 
-  .intro { padding: 72px 0 56px; }
-  h1 { font-size: clamp(34px, 6.4vw, 60px); font-weight: 500; letter-spacing: -.035em; line-height: 1.06; max-width: 15em; }
-  .lead { margin-top: 28px; font-size: 19px; color: var(--ink-2); max-width: 36rem; }
-  .elsewhere { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 16px; }
+  /* intro */
+  .intro { padding: 96px 0 104px; }
+  h1 { font-size: clamp(48px, 8vw, 88px); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+  .pitch { margin-top: 28px; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.35; letter-spacing: -.02em; max-width: 30ch; }
+  .pitch em { font-style: normal; color: var(--accent-ink); }
+  .lead { margin-top: 20px; color: var(--ink-2); max-width: 36rem; }
+  .actions { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; font-size: 16px; }
+  .btn { display: inline-block; font-weight: 600; text-decoration: none; background: var(--ink); color: var(--bg); padding: 11px 20px; border-radius: 10px; transition: background .15s; }
+  .btn:hover { background: var(--accent); color: #fff; }
+  .actions a:not(.btn) { color: var(--ink-2); }
+  .actions a:not(.btn):hover { color: var(--ink); }
 
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 28px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 14px; }
-  .lede { color: var(--ink-2); max-width: 40rem; }
+  /* sections */
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(34px, 4.6vw, 48px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+  .lede { margin-top: 14px; color: var(--ink-2); max-width: 38rem; }
 
-  .proj { padding: 28px 0; border-top: 1px solid var(--line); }
-  .proj:first-of-type { border-top: 0; padding-top: 12px; }
-  .proj h3 { font-size: 21px; font-weight: 500; letter-spacing: -.015em; margin-bottom: 8px; }
-  .proj p { color: var(--ink-2); max-width: 40rem; }
-  .proj p + p { margin-top: 10px; }
-  .proj .meta { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); margin-top: 12px; }
-  .proj .meta a { color: var(--ink-2); }
-  .projects-intro { margin-bottom: 8px; }
-  .group { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin-top: 36px; }
-  .group + .proj { border-top: 0; padding-top: 12px; }
-  .shot { margin-top: 18px; max-width: 40rem; }
-  .shot .frame { border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: #fff; }
+  /* projects */
+  .proj { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; padding: 64px 0; border-top: 1px solid var(--line); }
+  .proj:first-of-type { margin-top: 40px; }
+  .proj.flip > .text { order: 2; }
+  @media (max-width: 880px) { .proj, .proj.flip { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 48px 0; } .proj.flip > .text { order: 0; } }
+  .proj h3 { font-size: clamp(26px, 3vw, 32px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 14px; }
+  .proj h3 a { text-decoration: none; }
+  .proj p { color: var(--ink-2); }
+  .proj p + p { margin-top: 12px; }
+  .more { display: inline-block; margin-top: 20px; font-weight: 600; text-decoration: none; }
+  .more::after { content: " →"; color: var(--accent-ink); transition: margin .15s; }
+  .more:hover::after { margin-left: 4px; }
+  .shot { margin: 0; min-width: 0; }
+  .shot .frame { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 24px 48px -24px rgba(0,0,0,.55); }
+  .shot .frame[role="button"] { cursor: zoom-in; }
   .shot img { display: block; width: 100%; height: auto; }
-  .shot pre { margin: 0; padding: 14px 16px; background: var(--bg-1); font-family: var(--mono); font-size: 12px; line-height: 1.65; color: var(--ink-2); overflow-x: auto; }
-  .shot pre .ok { color: var(--ok); } .shot pre .skip { color: var(--accent-ink, var(--accent)); } .shot pre .h { color: var(--ink); }
-  .shot figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; }
+  .shot .crop { max-height: 380px; overflow: hidden; }
+  .shot pre { margin: 0; padding: 20px 22px; background: #0a0a0b; font-family: var(--mono); font-size: 12.5px; line-height: 1.75; color: rgba(239,236,230,.7); overflow-x: auto; }
+  .shot pre .ok { color: #4bc79a; } .shot pre .skip { color: #ff8a5c; } .shot pre .h { color: #efece6; }
 
-  .about p { color: var(--ink-2); max-width: 40rem; }
-  .about p + p { margin-top: 16px; }
-  .facts { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; max-width: 52rem; }
-  .facts h3 { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
-  .facts p, .facts li { font-size: 15.5px; color: var(--ink-2); line-height: 1.55; max-width: none; margin: 0; }
+  .tools { margin-top: 8px; padding-top: 56px; border-top: 1px solid var(--line); max-width: 44rem; }
+  .tools h3 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 10px; }
+  .tools h3 a { text-decoration: none; }
+  .tools p { color: var(--ink-2); font-size: 17px; }
+  .tools p + p { margin-top: 10px; }
+  .tools .more { margin-right: 22px; }
+
+  /* about */
+  .about-text { margin-top: 28px; max-width: 40rem; }
+  .about-text p { color: var(--ink-2); }
+  .about-text p + p { margin-top: 18px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .facts { grid-template-columns: 1fr; gap: 32px; } }
+  .facts h3 { font-size: 17px; font-weight: 600; margin-bottom: 12px; }
   .facts ul { list-style: none; }
-  .facts li + li { margin-top: 8px; }
-  .facts .when { color: var(--ink-3); }
+  .facts li { color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+  .facts li + li { margin-top: 10px; }
 
-  .contact .mail { font-size: clamp(22px, 4vw, 34px); letter-spacing: -.02em; font-weight: 500; }
-  .contact .elsewhere { margin-top: 20px; }
-  footer { padding: 28px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+  /* contact */
+  .contact .mail { display: inline-block; margin-top: 18px; font-size: clamp(26px, 4vw, 40px); font-weight: 600; letter-spacing: -.03em; text-decoration: none; }
+  .contact .mail:hover { color: var(--accent-ink); }
+  .contact .actions { margin-top: 24px; }
+  footer { padding: 32px 0 56px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-3); }
 
+  /* zoom */
+  dialog#zoom { border: 0; padding: 0; background: transparent; width: min(1200px, 94vw); margin: auto; }
+  dialog#zoom::backdrop { background: rgba(0,0,0,.8); }
+  #zoomBody { max-height: 84vh; overflow: auto; border-radius: 10px; background: #fff; }
+  #zoomBody img { display: block; width: 100%; height: auto; }
+  dialog#zoom form { text-align: right; margin-bottom: 8px; }
+  dialog#zoom button { font: 500 14px var(--sans); color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <a class="sr-only" href="#projects">Skip to projects</a>
-<div class="wrap">
-  <header class="top">
-    <a class="home" href="#top">Noah Mills</a>
-    <nav aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a class="opt" href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <button id="themeBtn" type="button" aria-label="Switch color theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-    </nav>
-  </header>
+
+<div class="bar">
+  <div class="wrap">
+    <header class="top">
+      <a class="home" href="#top">Noah Mills</a>
+      <nav aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a class="opt" href="#about">About</a>
+        <a href="Noah_Mills_Resume.pdf">Resume</a>
+        <button id="themeBtn" type="button" aria-label="Switch color theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </header>
+  </div>
 </div>
 
 <main id="top">
   <div class="wrap">
     <div class="intro">
       <h1>Noah Mills</h1>
-      <p class="lead">I'm finishing a B.S. in IT at WGU in December and looking for an IT, systems or security role in the St. Louis area. I'm strongest in identity and access. I learn by building labs and working them like the job.</p>
-      <p class="elsewhere">
-        <a href="Noah_Mills_Resume.pdf">Resume (PDF)</a>
+      <p class="pitch">IT and security in St. Louis. I build home labs and <em>work them like the job.</em></p>
+      <p class="lead">I'm finishing a B.S. in IT at WGU in December and looking for an IT, systems or security role in the St. Louis area. I'm strongest in identity and access.</p>
+      <div class="actions">
+        <a class="btn" href="Noah_Mills_Resume.pdf">Resume (PDF)</a>
         <a href="https://github.com/itsnmills" rel="noopener">GitHub</a>
         <a href="https://linkedin.com/in/noahmills1" rel="noopener">LinkedIn</a>
         <a href="mailto:itsnmills@gmail.com">itsnmills@gmail.com</a>
-      </p>
+      </div>
     </div>
 
     <section id="projects" aria-labelledby="projects-h">
       <h2 id="projects-h">Projects</h2>
-      <p class="lede projects-intro">All of it runs on made-up data. I'm learning small healthcare IT, so most of it is aimed at a clinic with no security team.</p>
-
-      <p class="group">Labs: I build it, run it, and write it up</p>
+      <p class="lede">All of it runs on made-up data. I'm learning small healthcare IT, so most of it is aimed at a clinic with no security team.</p>
 
       <article class="proj">
-        <h3><a href="https://github.com/itsnmills/service-desk-lab" rel="noopener">Service Desk Lab</a></h3>
-        <p>osTicket in front of a Samba AD domain on my own server. I worked tickets for new hires, lockouts, access changes and offboarding, and wrote a runbook for each.</p>
+        <div class="text">
+          <h3><a href="https://github.com/itsnmills/service-desk-lab" rel="noopener">Service Desk Lab</a></h3>
+          <p>osTicket in front of a Samba AD domain on my own server. I worked tickets for new hires, lockouts, access changes and offboarding, and wrote a runbook for each.</p>
+          <p>Before unlocking an account, I read the DC's auth log to rule out a password spray.</p>
+          <a class="more" href="https://github.com/itsnmills/service-desk-lab" rel="noopener">View on GitHub</a>
+        </div>
         <figure class="shot">
-          <div class="frame"><img src="img/lockout-ticket-1.jpg" width="1200" height="490" loading="lazy" alt="osTicket ticket: Account locked, caps lock strikes again. User James Chen reports he is locked out with patients at 9."><img src="img/lockout-ticket-2.jpg" width="1200" height="266" loading="lazy" alt="My reply: the domain controller's auth log showed five wrong-password attempts in four seconds, which tripped the lockout policy. I unlocked the account without resetting the password."></div>
-          <figcaption>A lockout ticket from the queue. I read the DC's auth log before unlocking, to rule out a password spray.</figcaption>
+          <div class="frame zoomable"><img src="img/lockout-ticket-1.jpg" width="1200" height="490" loading="lazy" alt="osTicket ticket: Account locked, caps lock strikes again. User James Chen reports he is locked out with patients at 9."><img src="img/lockout-ticket-2.jpg" width="1200" height="266" loading="lazy" alt="My reply: the domain controller's auth log showed five wrong-password attempts in four seconds, which tripped the lockout policy. I unlocked the account without resetting the password."></div>
         </figure>
-        <p class="meta">osTicket, Samba AD, ITIL 4</p>
+      </article>
+
+      <article class="proj flip">
+        <div class="text">
+          <h3><a href="https://github.com/itsnmills/practice-trust-lab" rel="noopener">Practice Trust Lab</a></h3>
+          <p>A fake clinic in Docker. It has a Samba Active Directory domain, three joined machines, file shares and a mock EHR. A Python collector checks it against HIPAA-mapped rules and writes dated evidence packets that hold no patient data.</p>
+          <p>To test it, I planted a compromised npm package and copied records onto desktops, then checked whether my own reporting caught them.</p>
+          <a class="more" href="https://github.com/itsnmills/practice-trust-lab" rel="noopener">View on GitHub</a>
+        </div>
+        <figure class="shot">
+          <div class="frame zoomable"><div class="crop"><img src="img/practice-trust-packet.jpg" width="1000" height="900" loading="lazy" alt="Practice Trust Packet for the synthetic domain millslab.internal: 8 priority-1 findings, and a decision brief that starts with blocking the compromised package."></div></div>
+        </figure>
       </article>
 
       <article class="proj">
-        <h3><a href="https://github.com/itsnmills/practice-trust-lab" rel="noopener">Practice Trust Lab</a></h3>
-        <p>A fake clinic in Docker. It has a Samba Active Directory domain, three joined machines, file shares and a mock EHR. A Python collector checks it against HIPAA-mapped rules and writes dated evidence packets that hold no patient data. To test it, I planted a compromised npm package and copied records onto desktops, then checked whether my own reporting caught them.</p>
-        <figure class="shot">
-          <div class="frame"><img src="img/practice-trust-packet.jpg" width="1000" height="900" loading="lazy" alt="Practice Trust Packet for the synthetic domain millslab.internal: 8 priority-1 findings, and a decision brief that starts with blocking the compromised package."></div>
-          <figcaption>The top of the evidence packet the lab produced. The first finding is the npm package I planted.</figcaption>
-        </figure>
-        <p class="meta">Docker, Samba AD, Python</p>
-      </article>
-
-      <article class="proj">
-        <h3><a href="https://github.com/itsnmills/detection-engineering-lab" rel="noopener">Detection Engineering Lab</a></h3>
-        <p>Five Sigma rules for Linux auth.log, each mapped to a MITRE ATT&amp;CK technique and tested with malicious, benign and known-miss samples. I ran them against 584 lines of real OpenSSH and sudo logs from Ubuntu 24.04, which turned up 4 bugs in my parser that I fixed. The attack simulation is a script I wrote, so it proves the pipeline works, not that it would catch a real intruder.</p>
+        <div class="text">
+          <h3><a href="https://github.com/itsnmills/detection-engineering-lab" rel="noopener">Detection Engineering Lab</a></h3>
+          <p>Five Sigma rules for Linux auth.log, each mapped to a MITRE ATT&amp;CK technique and tested with malicious, benign and known-miss samples.</p>
+          <p>I ran them against 584 lines of real OpenSSH and sudo logs from Ubuntu 24.04, which turned up 4 bugs in my parser that I fixed. The attack simulation is a script I wrote, so it proves the pipeline works, not that it would catch a real intruder.</p>
+          <a class="more" href="https://github.com/itsnmills/detection-engineering-lab" rel="noopener">View on GitHub</a>
+        </div>
         <figure class="shot">
           <div class="frame"><pre><span class="h">$ python3 tests/run_tests.py</span>
 <span class="h">== 4. Attack simulation</span>
@@ -195,45 +219,38 @@
   ...
 <span class="h">== 6. Splunk conversion (optional)</span>
   <span class="skip">SKIP</span>  sigma-cli not found; conversion NOT checked</pre></div>
-          <figcaption>Part of the test run from December 11, 2026. The Splunk step is skipped, and the suite says so.</figcaption>
         </figure>
-        <p class="meta">Sigma, MITRE ATT&amp;CK, Python, pySigma</p>
       </article>
 
-      <article class="proj">
-        <h3><a href="writeups/juice-shop-sqli.html">SQL injection write-up</a></h3>
-        <p>OWASP Juice Shop in a local Docker container. I wrote up its login SQL injection like a disclosure report, with a CVSS 3.1 score, screenshots, and steps I reproduced twice from a clean container. It's a known challenge in the app, so I didn't find it first. Nobody else's system was touched.</p>
+      <article class="proj flip">
+        <div class="text">
+          <h3><a href="writeups/juice-shop-sqli.html">SQL injection write-up</a></h3>
+          <p>OWASP Juice Shop in a local Docker container. I wrote up its login SQL injection like a disclosure report, with a CVSS 3.1 score, screenshots, and steps I reproduced twice from a clean container.</p>
+          <p>It's a known challenge in the app, so I didn't find it first. Nobody else's system was touched.</p>
+          <a class="more" href="writeups/juice-shop-sqli.html">Read the write-up</a>
+        </div>
         <figure class="shot">
-          <div class="frame"><img src="img/sqli-login.jpg" width="760" height="560" loading="lazy" alt="OWASP Juice Shop login form with the payload ' OR 1=1-- typed into the email field."></div>
-          <figcaption>The payload in the login form. <a href="writeups/juice-shop-sqli.html">Read the full write-up</a>.</figcaption>
+          <div class="frame zoomable"><img src="img/sqli-login.jpg" width="760" height="560" loading="lazy" alt="OWASP Juice Shop login form with the payload ' OR 1=1-- typed into the email field."></div>
         </figure>
       </article>
 
-      <p class="group">Tools I built</p>
-
-      <article class="proj">
-        <h3><a href="https://github.com/itsnmills/cloud-iam-access-review-analyzer" rel="noopener">Cloud IAM Access Review Analyzer</a></h3>
-        <p>Google Workspace, Entra ID and AWS each only show their own accounts. When someone leaves, it's easy to remove their email and miss their AWS access. This Python tool reads exports from all three, puts every account in one view, and flags admins without MFA, stale privileged accounts, risky OAuth grants and exposed AWS keys.</p>
-        <p>It runs on your own machine. The review wizard uses PKCE OAuth and CSRF protection, keeps tokens in the macOS Keychain, and writes handoff reports with the sensitive values redacted.</p>
-        <p class="meta">Python, Entra ID, Google Workspace, AWS IAM</p>
-      </article>
-
-      <article class="proj">
-        <h3><a href="https://github.com/itsnmills/Strands-PHI-Guardrails-Demo" rel="noopener">Strands PHI Guardrails Demo</a></h3>
-        <p>Instead of asking the model nicely not to leak patient data, this puts plain rules in front of the agent's tool calls. Six checks run before anything goes out, covering role, purpose of use, data sensitivity, vendor BAA status, PHI in the payload and session limits. Every decision lands in a hash-chained audit log.</p>
-        <p>I also wrote a red-team suite of policy-bypass attempts. None of them got through. <a href="https://itsnmills.github.io/Strands-PHI-Guardrails-Demo/" rel="noopener">Try the live demo</a>.</p>
-        <p class="meta">Python, Strands Agents, Hypothesis</p>
-      </article>
-
+      <div class="tools">
+        <article>
+          <h3><a href="https://github.com/itsnmills/cloud-iam-access-review-analyzer" rel="noopener">Cloud IAM Access Review Analyzer</a></h3>
+          <p>Google Workspace, Entra ID and AWS each only show their own accounts. When someone leaves, it's easy to remove their email and miss their AWS access. This Python tool reads exports from all three, puts every account in one view, and flags admins without MFA, stale privileged accounts, risky OAuth grants and exposed AWS keys.</p>
+          <p>It runs on your own machine. The review wizard uses PKCE OAuth and CSRF protection, keeps tokens in the macOS Keychain, and writes handoff reports with the sensitive values redacted.</p>
+          <a class="more" href="https://github.com/itsnmills/cloud-iam-access-review-analyzer" rel="noopener">View on GitHub</a>
+        </article>
+      </div>
     </section>
 
-    <section id="about" class="about" aria-labelledby="about-h">
+    <section id="about" aria-labelledby="about-h">
       <h2 id="about-h">About</h2>
-      <p>I've worked with technology since I was young. I built websites, ran YouTube channels and was deep into security, and I kept building from there. I studied exercise science because science has always interested me too, and coaching clients taught me to explain a problem to someone who just wants it fixed.</p>
-      <p>Most of what I've built is about security, identity, and access. I run an Active Directory domain and a ticketing system on my own server, work tickets against them like lockouts, new hires and offboarding, and write a runbook for each. I also built a tool that pulls accounts from Microsoft 365, Google Workspace and AWS into one view to find the admin with no MFA and the ex-employee who still has keys. I'm just as comfortable on the support side and I have years worth of hands-on work fixing hardware. I work in Windows, macOS, Linux and Microsoft 365, and I'm comfortable maintaining both the hardware and the software side.</p>
-      <p>I use AI agents a lot, for security tools, data analysis and personal projects. In my labs, the admin and investigation work is mine. AI helped write the automation and docs, and each repo says where. I think AI is used best when I decide what gets built and check it before it touches anything real. I've built AI call answering for small businesses, workflows that turn day-to-day processes into written SOPs, and rules that stop an AI agent from sending patient data where it shouldn't go.</p>
-      <p>I'm looking for an IT, systems or security role in the St. Louis area.</p>
-
+      <div class="about-text">
+        <p>I've worked with technology since I was young. I built websites, ran YouTube channels and was deep into security, and I kept building from there. I studied exercise science because science has always interested me too, and coaching clients taught me to explain a problem to someone who just wants it fixed.</p>
+        <p>Most of what I've built is about security, identity, and access. I run an Active Directory domain and a ticketing system on my own server, work tickets against them like lockouts, new hires and offboarding, and write a runbook for each. I also built a tool that pulls accounts from Microsoft 365, Google Workspace and AWS into one view to find the admin with no MFA and the ex-employee who still has keys. I'm just as comfortable on the support side and I have years worth of hands-on work fixing hardware. I work in Windows, macOS, Linux and Microsoft 365, and I'm comfortable maintaining both the hardware and the software side.</p>
+        <p>I use AI agents a lot, for security tools, data analysis and personal projects. In my labs, the admin and investigation work is mine. AI helped write the automation and docs, and each repo says where. I think AI is used best when I decide what gets built and check it before it touches anything real. I've built AI call answering for small businesses, workflows that turn day-to-day processes into written SOPs, and rules that stop an AI agent from sending patient data where it shouldn't go.</p>
+      </div>
       <div class="facts">
         <div>
           <h3>Certifications</h3>
@@ -247,39 +264,45 @@
         <div>
           <h3>School</h3>
           <ul>
-            <li>B.S. Information Technology, WGU <span class="when">(finishing December 2026)</span></li>
-            <li>B.S. Exercise Science, Maryville University <span class="when">(2022)</span></li>
+            <li>B.S. Information Technology, WGU, finishing December 2026</li>
+            <li>B.S. Exercise Science, Maryville University, 2022</li>
           </ul>
         </div>
         <div>
           <h3>Work</h3>
           <ul>
-            <li>Delivery Associate, Amazon <span class="when">(Oct 2023 to now)</span></li>
-            <li>Exercise Coach, The Exercise Coach <span class="when">(Mar 2022 to Jul 2023)</span></li>
+            <li>Delivery Associate, Amazon, Oct 2023 to now</li>
+            <li>Exercise Coach, The Exercise Coach, Mar 2022 to Jul 2023</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section id="contact" class="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contact</h2>
+      <h2 id="contact-h">I'm looking for an IT, systems or security role in St. Louis.</h2>
       <a class="mail" href="mailto:itsnmills@gmail.com">itsnmills@gmail.com</a>
-      <p class="elsewhere">
-        <a href="Noah_Mills_Resume.pdf">Resume (PDF)</a>
+      <div class="actions">
+        <a class="btn" href="Noah_Mills_Resume.pdf">Resume (PDF)</a>
         <a href="https://github.com/itsnmills" rel="noopener">GitHub</a>
         <a href="https://linkedin.com/in/noahmills1" rel="noopener">LinkedIn</a>
-      </p>
+      </div>
     </section>
   </div>
 </main>
 
 <div class="wrap"><footer>Noah Mills, St. Louis.</footer></div>
 
+<dialog id="zoom" aria-label="Screenshot, enlarged">
+  <form method="dialog"><button type="submit">Close</button></form>
+  <div id="zoomBody"></div>
+</dialog>
+
 <script>
 (function () {
   'use strict';
   var root = document.documentElement;
   var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   $('#themeBtn').addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -287,7 +310,22 @@
     try { localStorage.setItem('nm-theme', next); } catch (e) {}
   });
 
-
+  var dlg = $('#zoom'), body = $('#zoomBody');
+  if (dlg && dlg.showModal) {
+    $$('.frame.zoomable').forEach(function (f) {
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('role', 'button');
+      f.setAttribute('aria-label', 'Enlarge screenshot');
+      function open() {
+        body.innerHTML = '';
+        $$('img', f).forEach(function (img) { var c = img.cloneNode(); c.removeAttribute('loading'); body.appendChild(c); });
+        dlg.showModal();
+      }
+      f.addEventListener('click', open);
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  }
 })();
 </script>
 </body>

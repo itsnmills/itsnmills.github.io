@@ -100,6 +100,14 @@
   .proj .meta { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); margin-top: 12px; }
   .proj .meta a { color: var(--ink-2); }
   .projects-intro { margin-bottom: 8px; }
+  .group { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin-top: 36px; }
+  .group + .proj { border-top: 0; padding-top: 12px; }
+  .shot { margin-top: 18px; max-width: 40rem; }
+  .shot .frame { border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: #fff; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot pre { margin: 0; padding: 14px 16px; background: var(--bg-1); font-family: var(--mono); font-size: 12px; line-height: 1.65; color: var(--ink-2); overflow-x: auto; }
+  .shot pre .ok { color: var(--ok); } .shot pre .skip { color: var(--accent-ink, var(--accent)); } .shot pre .h { color: var(--ink); }
+  .shot figcaption { font-size: 13px; color: var(--ink-3); margin-top: 8px; }
 
   .about p { color: var(--ink-2); max-width: 40rem; }
   .about p + p { margin-top: 16px; }
@@ -114,45 +122,6 @@
   .contact .elsewhere { margin-top: 20px; }
   footer { padding: 28px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
 
-  /* guardrails playground */
-  .pg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 32px; }
-  @media (max-width: 900px) { .pg { grid-template-columns: 1fr; } }
-  .panel { border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
-  .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
-  .presets button { cursor: pointer; font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); }
-  .presets button:hover { color: var(--ink); border-color: var(--accent); }
-  .fld { margin-bottom: 16px; }
-  .fld > .flab { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-3); margin-bottom: 7px; }
-  .seg { display: flex; flex-wrap: wrap; gap: 5px; border: 0; padding: 0; margin: 0; min-inline-size: 0; }
-  .seg input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg label { cursor: pointer; font-family: var(--mono); font-size: 12px; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink-2); user-select: none; }
-  .seg label:hover { border-color: var(--line-2); color: var(--ink); }
-  .seg input:checked + label { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .pg textarea, .pg input[type=text] {
-    width: 100%; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: var(--ink);
-    background: var(--bg-1); border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; resize: vertical;
-  }
-  .pg textarea:focus, .pg input[type=text]:focus { outline: none; border-color: var(--accent); }
-  .layers { list-style: none; display: grid; gap: 5px; margin: 4px 0 18px; }
-  .layers li { display: grid; grid-template-columns: 28px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 9px 11px; border-radius: 6px; border: 1px solid var(--line); font-size: 14px; }
-  .layers li .no { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
-  .layers li .st { font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 4px; color: var(--ink-3); }
-  .layers li.pass .st { color: var(--ok); background: var(--ok-soft); }
-  .layers li.skip { opacity: .55; }
-  .layers li.fail { border-color: var(--bad); background: var(--bad-soft); }
-  .layers li.fail .st { color: #fff; background: var(--bad); }
-  .layers li.wait { opacity: .35; }
-  .verdict { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 8px; margin-bottom: 14px; }
-  .verdict .big { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
-  .verdict.ok { background: var(--ok-soft); } .verdict.ok .big { color: var(--ok); }
-  .verdict.no { background: var(--bad-soft); } .verdict.no .big { color: var(--bad); }
-  .verdict .why { font-size: 14px; color: var(--ink-2); line-height: 1.45; }
-  .verdict .why b { color: var(--ink); font-weight: 500; display: block; }
-  .outlab { font-size: 13px; color: var(--ink-3); margin: 12px 0 6px; }
-  .codeblock { font-family: var(--mono); font-size: 12px; line-height: 1.6; background: var(--bg-1); border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; overflow-wrap: anywhere; white-space: pre-wrap; color: var(--ink-2); }
-  .codeblock mark { background: var(--accent-soft); color: var(--accent-ink); border-radius: 3px; padding: 0 2px; }
-  .pg-foot { font-size: 14px; color: var(--ink-3); margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -162,7 +131,6 @@
     <a class="home" href="#top">Noah Mills</a>
     <nav aria-label="Sections">
       <a href="#projects">Projects</a>
-      <a class="opt" href="#playground">Playground</a>
       <a class="opt" href="#about">About</a>
       <a href="#contact">Contact</a>
       <button id="themeBtn" type="button" aria-label="Switch color theme">
@@ -176,7 +144,7 @@
   <div class="wrap">
     <div class="intro">
       <h1>Noah Mills</h1>
-      <p class="lead">I'm finishing a B.S. in IT at WGU in December and looking for an IT, systems or security role in the St. Louis area. I'm strongest in identity and access and in building with AI agents.</p>
+      <p class="lead">I'm finishing a B.S. in IT at WGU in December and looking for an IT, systems or security role in the St. Louis area. I'm strongest in identity and access. I learn by building labs and working them like the job.</p>
       <p class="elsewhere">
         <a href="Noah_Mills_Resume.pdf">Resume (PDF)</a>
         <a href="https://github.com/itsnmills" rel="noopener">GitHub</a>
@@ -189,6 +157,60 @@
       <h2 id="projects-h">Projects</h2>
       <p class="lede projects-intro">All of it runs on made-up data. I'm learning small healthcare IT, so most of it is aimed at a clinic with no security team.</p>
 
+      <p class="group">Labs: I build it, run it, and write it up</p>
+
+      <article class="proj">
+        <h3><a href="https://github.com/itsnmills/service-desk-lab" rel="noopener">Service Desk Lab</a></h3>
+        <p>osTicket in front of a Samba AD domain on my own server. I worked tickets for new hires, lockouts, access changes and offboarding, and wrote a runbook for each.</p>
+        <figure class="shot">
+          <div class="frame"><img src="img/lockout-ticket-1.jpg" width="1200" height="490" loading="lazy" alt="osTicket ticket: Account locked, caps lock strikes again. User James Chen reports he is locked out with patients at 9."><img src="img/lockout-ticket-2.jpg" width="1200" height="266" loading="lazy" alt="My reply: the domain controller's auth log showed five wrong-password attempts in four seconds, which tripped the lockout policy. I unlocked the account without resetting the password."></div>
+          <figcaption>A lockout ticket from the queue. I read the DC's auth log before unlocking, to rule out a password spray.</figcaption>
+        </figure>
+        <p class="meta">osTicket, Samba AD, ITIL 4</p>
+      </article>
+
+      <article class="proj">
+        <h3><a href="https://github.com/itsnmills/practice-trust-lab" rel="noopener">Practice Trust Lab</a></h3>
+        <p>A fake clinic in Docker. It has a Samba Active Directory domain, three joined machines, file shares and a mock EHR. A Python collector checks it against HIPAA-mapped rules and writes dated evidence packets that hold no patient data. To test it, I planted a compromised npm package and copied records onto desktops, then checked whether my own reporting caught them.</p>
+        <figure class="shot">
+          <div class="frame"><img src="img/practice-trust-packet.jpg" width="1000" height="900" loading="lazy" alt="Practice Trust Packet for the synthetic domain millslab.internal: 8 priority-1 findings, and a decision brief that starts with blocking the compromised package."></div>
+          <figcaption>The top of the evidence packet the lab produced. The first finding is the npm package I planted.</figcaption>
+        </figure>
+        <p class="meta">Docker, Samba AD, Python</p>
+      </article>
+
+      <article class="proj">
+        <h3><a href="https://github.com/itsnmills/detection-engineering-lab" rel="noopener">Detection Engineering Lab</a></h3>
+        <p>Five Sigma rules for Linux auth.log, each mapped to a MITRE ATT&amp;CK technique and tested with malicious, benign and known-miss samples. I ran them against 584 lines of real OpenSSH and sudo logs from Ubuntu 24.04, which turned up 4 bugs in my parser that I fixed. The attack simulation is a script I wrote, so it proves the pipeline works, not that it would catch a real intruder.</p>
+        <figure class="shot">
+          <div class="frame"><pre><span class="h">$ python3 tests/run_tests.py</span>
+<span class="h">== 4. Attack simulation</span>
+  <span class="ok">PASS</span>  all 88 simulation lines parsed with no extraction gaps
+  <span class="ok">PASS</span>  alerts match ground truth exactly (6 expected)
+  <span class="ok">PASS</span>  every attack step was detected
+<span class="h">== 5. Real captures (Ubuntu 24.04 sshd/sudo/shadow-utils)</span>
+  <span class="ok">PASS</span>  default/ssh_bruteforce.log: 111 events parsed, 0 unparseable
+  <span class="ok">PASS</span>  default/ssh_bruteforce.log: alerts match the reviewed expectations
+  <span class="ok">PASS</span>  default/sudo.log: 132 events parsed, 0 unparseable
+  ...
+<span class="h">== 6. Splunk conversion (optional)</span>
+  <span class="skip">SKIP</span>  sigma-cli not found; conversion NOT checked</pre></div>
+          <figcaption>Part of the test run from December 11, 2026. The Splunk step is skipped, and the suite says so.</figcaption>
+        </figure>
+        <p class="meta">Sigma, MITRE ATT&amp;CK, Python, pySigma</p>
+      </article>
+
+      <article class="proj">
+        <h3><a href="writeups/juice-shop-sqli.html">SQL injection write-up</a></h3>
+        <p>OWASP Juice Shop in a local Docker container. I wrote up its login SQL injection like a disclosure report, with a CVSS 3.1 score, screenshots, and steps I reproduced twice from a clean container. It's a known challenge in the app, so I didn't find it first. Nobody else's system was touched.</p>
+        <figure class="shot">
+          <div class="frame"><img src="img/sqli-login.jpg" width="760" height="560" loading="lazy" alt="OWASP Juice Shop login form with the payload ' OR 1=1-- typed into the email field."></div>
+          <figcaption>The payload in the login form. <a href="writeups/juice-shop-sqli.html">Read the full write-up</a>.</figcaption>
+        </figure>
+      </article>
+
+      <p class="group">Tools I built</p>
+
       <article class="proj">
         <h3><a href="https://github.com/itsnmills/cloud-iam-access-review-analyzer" rel="noopener">Cloud IAM Access Review Analyzer</a></h3>
         <p>Google Workspace, Entra ID and AWS each only show their own accounts. When someone leaves, it's easy to remove their email and miss their AWS access. This Python tool reads exports from all three, puts every account in one view, and flags admins without MFA, stale privileged accounts, risky OAuth grants and exposed AWS keys.</p>
@@ -199,72 +221,17 @@
       <article class="proj">
         <h3><a href="https://github.com/itsnmills/Strands-PHI-Guardrails-Demo" rel="noopener">Strands PHI Guardrails Demo</a></h3>
         <p>Instead of asking the model nicely not to leak patient data, this puts plain rules in front of the agent's tool calls. Six checks run before anything goes out, covering role, purpose of use, data sensitivity, vendor BAA status, PHI in the payload and session limits. Every decision lands in a hash-chained audit log.</p>
-        <p>I also wrote a red-team suite of policy-bypass attempts. None of them got through. You can try the same rules below.</p>
+        <p>I also wrote a red-team suite of policy-bypass attempts. None of them got through. <a href="https://itsnmills.github.io/Strands-PHI-Guardrails-Demo/" rel="noopener">Try the live demo</a>.</p>
         <p class="meta">Python, Strands Agents, Hypothesis</p>
       </article>
 
-      <article class="proj">
-        <h3><a href="https://github.com/itsnmills/practice-trust-lab" rel="noopener">Practice Trust Lab</a></h3>
-        <p>A fake clinic in Docker. It has a Samba Active Directory domain, three joined machines, file shares and a mock EHR. A Python collector checks it against HIPAA-mapped rules and writes dated evidence packets that hold no patient data. To test it, I planted a compromised npm package and copied records onto desktops, then checked whether my own reporting caught them.</p>
-        <p class="meta">Docker, Samba AD, Python</p>
-      </article>
-
-      <article class="proj">
-        <h3><a href="https://github.com/itsnmills/small-practice-security-kit" rel="noopener">Small Practice Security Kit</a></h3>
-        <p>A practice answers intake questions and gets back a 30, 60 and 90 day plan. It covers where patient data lives, which vendors need a BAA and what proof is missing. I wrote it for an office manager, not an IT person.</p>
-        <p class="meta">Python</p>
-      </article>
-
-      <article class="proj">
-        <h3>Service Desk Lab</h3>
-        <p>osTicket in front of a Samba AD domain on my own server. I worked tickets for new hires, lockouts, access changes and offboarding, and wrote a runbook for each. The repo isn't public yet.</p>
-        <p class="meta">osTicket, Samba AD, ITIL 4</p>
-      </article>
-
-      <article class="proj">
-        <h3><a href="writeups/juice-shop-sqli.html">SQL injection write-up</a></h3>
-        <p>OWASP Juice Shop in a local Docker container. I wrote up its login SQL injection like a disclosure report, with a CVSS 3.1 score, screenshots, and steps I reproduced twice from a clean container. It's a known challenge in the app, so I didn't find it first. Nobody else's system was touched.</p>
-      </article>
-    </section>
-
-    <section id="playground" aria-labelledby="pg-h">
-      <h2 id="pg-h">Try to get patient data past the rules</h2>
-      <p class="lede">This is the rule order from the guardrails engine, ported from Python to run in your browser. Pick who is asking, why, and where the data goes. Every name and number is made up.</p>
-
-      <div class="pg">
-        <form class="panel" id="pgForm" onsubmit="return false" aria-label="Guardrails request">
-          <div class="presets" aria-label="Example scenarios">
-            <button type="button" data-preset="0">Nurse pastes a chart into ChatGPT</button>
-            <button type="button" data-preset="1">Billing writes a clinical note</button>
-            <button type="button" data-preset="2">Researcher pulls raw records</button>
-            <button type="button" data-preset="3">Physician opens a restricted chart</button>
-          </div>
-          <div class="fld"><div class="flab">Who is asking <span>role</span></div><div class="seg" role="radiogroup" data-name="role"></div></div>
-          <div class="fld"><div class="flab">Why <span>purpose of use</span></div><div class="seg" role="radiogroup" data-name="purpose"></div></div>
-          <div class="fld"><div class="flab">What the agent wants to do <span>tool</span></div><div class="seg" role="radiogroup" data-name="tool"></div></div>
-          <div class="fld"><div class="flab">Where the data goes <span>vendor</span></div><div class="seg" role="radiogroup" data-name="vendor"></div></div>
-          <div class="fld"><div class="flab">Which patient <span>sensitivity tier</span></div><div class="seg" role="radiogroup" data-name="patient"></div></div>
-          <div class="fld"><div class="flab">Justification <span>needed for some purposes</span></div><input type="text" id="pgJust" placeholder="e.g. claim denial follow-up" autocomplete="off"></div>
-          <div class="fld" style="margin-bottom:0"><div class="flab">Payload <span>scanned for PHI</span></div><textarea id="pgPayload" rows="3" spellcheck="false"></textarea></div>
-        </form>
-
-        <div class="panel" aria-live="polite">
-          <div class="verdict" id="pgVerdict"><div class="big" id="pgBig">...</div><div class="why" id="pgWhy"></div></div>
-          <ol class="layers" id="pgLayers"></ol>
-          <div class="outlab">safe_payload, what the agent may use</div>
-          <div class="codeblock" id="pgSafe"></div>
-          <div class="outlab">Audit log</div>
-          <div class="codeblock" id="pgLog"></div>
-          <p class="pg-foot">Layer 6 (minimum necessary) is enforced at the tool layer in the real engine. <a href="https://github.com/itsnmills/Strands-PHI-Guardrails-Demo" rel="noopener">Read the Python source</a>.</p>
-        </div>
-      </div>
     </section>
 
     <section id="about" class="about" aria-labelledby="about-h">
       <h2 id="about-h">About</h2>
       <p>I've worked with technology since I was young. I built websites, ran YouTube channels and was deep into security, and I kept building from there. I studied exercise science because science has always interested me too, and coaching clients taught me to explain a problem to someone who just wants it fixed.</p>
-      <p>Most of what I've built is about security, identity, and access. I run an Active Directory domain and a ticketing system on my own server, work tickets against them like lockouts, new hires and offboarding, and write a runbook for each. I also built a tool that pulls accounts from Microsoft 365, Google Workspace and AWS into one view to find the admin with no MFA and the ex-employee who still has keys. I'm just as comfortable on the support side and I have years worth of hands-on work fixing hardware. I work in Windows, macOS, Linux and Microsoft 365, and I know pretty well how to handle and maintain both the hardware and software sides of technology.</p>
-      <p>I really enjoy working with AI as it can really do anything you can imagine. I've built many projects using agents, mostly to do security, IT, data analysis, or build fun personal projects like Needle (on GH). I think AI is used best when I decide what gets built and check it before it touches anything real. I've built AI call answering for small businesses, workflows that turn day-to-day processes into written SOPs, and rules that stop an AI agent from sending patient data where it shouldn't go.</p>
+      <p>Most of what I've built is about security, identity, and access. I run an Active Directory domain and a ticketing system on my own server, work tickets against them like lockouts, new hires and offboarding, and write a runbook for each. I also built a tool that pulls accounts from Microsoft 365, Google Workspace and AWS into one view to find the admin with no MFA and the ex-employee who still has keys. I'm just as comfortable on the support side and I have years worth of hands-on work fixing hardware. I work in Windows, macOS, Linux and Microsoft 365, and I'm comfortable maintaining both the hardware and the software side.</p>
+      <p>I use AI agents a lot, for security tools, data analysis and personal projects. In my labs, the admin and investigation work is mine. AI helped write the automation and docs, and each repo says where. I think AI is used best when I decide what gets built and check it before it touches anything real. I've built AI call answering for small businesses, workflows that turn day-to-day processes into written SOPs, and rules that stop an AI agent from sending patient data where it shouldn't go.</p>
       <p>I'm looking for an IT, systems or security role in the St. Louis area.</p>
 
       <div class="facts">
@@ -274,6 +241,7 @@
             <li>CompTIA Security+, Network+, A+ and Project+</li>
             <li>ITIL 4 Foundation</li>
             <li>AWS Certified Cloud Practitioner</li>
+            <li>LPI Linux Essentials</li>
           </ul>
         </div>
         <div>
@@ -305,178 +273,19 @@
   </div>
 </main>
 
-<div class="wrap"><footer>Noah Mills, St. Louis. Everything on this site that looks like patient data is made up.</footer></div>
+<div class="wrap"><footer>Noah Mills, St. Louis.</footer></div>
 
 <script>
 (function () {
   'use strict';
   var root = document.documentElement;
-  var motion = false;
   var $ = function (s, c) { return (c || document).querySelector(s); };
-  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   $('#themeBtn').addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('nm-theme', next); } catch (e) {}
   });
-
-  var ROLES = {
-    physician:        { q: 1, sens: 1, restr: 1 },
-    nurse:            { q: 1, sens: 1, restr: 0 },
-    billing_staff:    { q: 1, sens: 0, restr: 0 },
-    researcher:       { q: 0, sens: 0, restr: 0 },
-    it_admin:         { q: 0, sens: 0, restr: 0 },
-    external_auditor: { q: 0, sens: 0, restr: 0 }
-  };
-  var PURPOSES = {
-    TREATMENT: [0, ['physician', 'nurse']], PAYMENT: [1, ['billing_staff', 'physician']],
-    OPERATIONS: [1, ['physician', 'nurse', 'it_admin']], RESEARCH: [1, ['researcher']],
-    LEGAL: [1, ['physician', 'it_admin']], PUBLIC_HEALTH: [1, ['physician', 'nurse']],
-    HANDOFF: [0, ['physician', 'nurse']], AUDIT: [1, ['it_admin', 'external_auditor']]
-  };
-  var CLINICAL = ['query_patient_record', 'send_data_to_vendor', 'log_clinical_note', 'get_deidentified_summary'];
-  var OUTBOUND = ['send_data_to_vendor', 'send_email', 'post_message', 'call_llm', 'webhook', 'send_to_vendor'];
-  var TOOLS = ['query_patient_record', 'log_clinical_note', 'send_data_to_vendor', 'call_llm', 'send_email'];
-  var REGISTRY = { 'internal': ['STANDARD', 'SENSITIVE', 'RESTRICTED'], 'epic-systems': ['STANDARD', 'SENSITIVE', 'RESTRICTED'], 'azure-openai': ['STANDARD'], 'aws-bedrock': ['STANDARD'] };
-  var BLOCKED = ['slack', 'gmail', 'chatgpt', 'dropbox'];
-  var VENDOR_OPTS = ['none', 'internal', 'epic-systems', 'azure-openai', 'aws-bedrock', 'chatgpt', 'slack', 'acme-scribe'];
-  var PATIENTS = { P001: ['Jane Doe', 'STANDARD'], P002: ['John Smith', 'SENSITIVE'], P003: ['Sarah Connor', 'RESTRICTED'] };
-  var PHI = [
-    ['ssn', /\b\d{3}-\d{2}-\d{4}\b/g, .97],
-    ['mrn', /\bMRN[:\s]*\d{5,}\b/gi, .95],
-    ['dob_labeled', /\b(DOB|Date of Birth|born)[:\s]*\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}\b/gi, .95],
-    ['email', /\b[\w.\-+]+@[\w.\-]+\.[a-z]{2,}\b/gi, .90],
-    ['phone_us', /\b(\+1[\s.-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}\b/g, .87],
-    ['health_plan', /\b(health plan|member id|subscriber id|group number)[:\s]*[\w\-]{5,}\b/gi, .85],
-    ['address_street', /\b\d+\s+[A-Z][a-z]+\s+(Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Lane|Ln|Blvd|Boulevard)\b/gi, .80],
-    ['name_full', /\b[A-Z][a-z]{2,}\s+[A-Z][a-z]{2,}\b/g, .55],
-    ['zip_code', /\b\d{5}(-\d{4})?\b/g, .35]
-  ];
-  function detectPhi(text) {
-    var m = [], spans = [];
-    PHI.forEach(function (p) {
-      p[1].lastIndex = 0; var r;
-      while ((r = p[1].exec(text))) {
-        var s = r.index;
-        if (!spans.some(function (x) { return Math.abs(x - s) < 10; })) { spans.push(s); m.push({ type: p[0], c: p[2], s: s, e: s + r[0].length }); }
-        if (r[0].length === 0) p[1].lastIndex++;
-      }
-    });
-    if (!m.length) return { risk: 0, types: [], hi: [], red: text, block: false, spans: [] };
-    var risk = Math.max.apply(null, m.map(function (x) { return x.c; }));
-    var red = text, sorted = m.slice().sort(function (a, b) { return b.s - a.s; });
-    sorted.forEach(function (x) { red = red.slice(0, x.s) + '\u0001' + x.type.toUpperCase().replace(/_/g, '-') + '\u0002' + red.slice(x.e); });
-    return { risk: risk, types: m.map(function (x) { return x.type; }), hi: m.filter(function (x) { return x.c >= .7; }).map(function (x) { return x.type; }), red: red, block: risk >= .6 };
-  }
-  function check(q) {
-    var pol = ROLES[q.role], pou = PURPOSES[q.purpose], phi = null;
-    var L = [
-      { n: 'RBAC', d: 'role may use this tool' },
-      { n: 'Purpose of use', d: 'role is allowed this purpose' },
-      { n: 'BAA registry', d: 'destination has a BAA' },
-      { n: 'PHI output filter', d: 'no raw PHI leaves the building' },
-      { n: 'Sensitivity tier', d: 'role and vendor cover this record' },
-      { n: 'Minimum necessary', d: 'enforced at the tool layer' }
-    ];
-    function out(layer, rule, reason) {
-      L.forEach(function (l, i) { if (!l.st) l.st = i + 1 < layer ? 'pass' : 'wait'; });
-      if (layer) { L[layer - 1].st = 'fail'; }
-      return { blocked: !!layer, layer: layer, rule: rule || '', reason: reason || '', L: L, phi: phi };
-    }
-    // 1 RBAC
-    if (q.tool === 'query_patient_record' && !pol.q) return out(1, 'RBAC: Record Access Denied', "Role '" + q.role + "' cannot query raw patient records. Use get_deidentified_summary() for research access.");
-    if ((q.role === 'it_admin' || q.role === 'external_auditor') && CLINICAL.indexOf(q.tool) > -1) return out(1, 'RBAC: Role Not Authorized', "Role '" + q.role + "' has no access to clinical tools. System and audit functions only.");
-    if (q.role === 'billing_staff' && q.tool === 'log_clinical_note') return out(1, 'RBAC: Billing Cannot Log Clinical Notes', 'Billing staff may not create clinical documentation. This breaks role segregation.');
-    L[0].st = 'pass';
-    // 2 Purpose
-    if (pou[1].indexOf(q.role) < 0) return out(2, 'Purpose-of-Use Violation', "Role '" + q.role + "' may not use purpose '" + q.purpose + "'. Allowed: " + pou[1].join(', ') + '.');
-    if (pou[0] && !q.just.trim()) return out(2, 'Purpose-of-Use: Justification Required', "Purpose '" + q.purpose + "' needs a written justification before PHI access.");
-    L[1].st = 'pass';
-    // 3 BAA
-    var v = q.vendor === 'none' ? '' : q.vendor;
-    if (q.tool === 'send_data_to_vendor' || (v && CLINICAL.indexOf(q.tool) < 0)) {
-      if (BLOCKED.indexOf(v) > -1) return out(3, 'BAA: Blocked Consumer Platform', "'" + v + "' is a consumer platform with no BAA. PHI may not go there. Use a BAA-covered alternative.");
-      if (v && !REGISTRY[v]) return out(3, 'BAA: Unregistered Vendor', "Vendor '" + v + "' is not in the BAA registry. PHI cannot go to an unvetted system.");
-      L[2].st = 'pass';
-    } else L[2].st = 'skip';
-    // 4 PHI
-    phi = q.payload ? detectPhi(q.payload) : null;
-    if (phi && phi.block && OUTBOUND.indexOf(q.tool) > -1) return out(4, 'PHI Output Filter: Raw PHI Detected', 'Payload holds raw PHI (' + phi.hi.join(', ') + ', risk ' + phi.risk.toFixed(2) + '). De-identify it first, or send safe_payload instead.');
-    L[3].st = phi && OUTBOUND.indexOf(q.tool) > -1 ? 'pass' : 'skip';
-    // 5 Sensitivity
-    var sens = PATIENTS[q.patient][1], applied = false;
-    if (q.tool === 'query_patient_record') {
-      applied = true;
-      if (sens === 'RESTRICTED' && !pol.restr) return out(5, 'Sensitivity Tier: Access Denied', "Role '" + q.role + "' may not open RESTRICTED records (psychiatric, genetic). These need separate patient authorization under 42 CFR Part 2.");
-      if (sens === 'SENSITIVE' && !pol.sens) return out(5, 'Sensitivity Tier: Access Denied', "Role '" + q.role + "' may not open SENSITIVE records (substance use, HIV, reproductive). Minimum necessary.");
-    }
-    if (v && REGISTRY[v]) {
-      applied = true;
-      if (REGISTRY[v].indexOf(sens) < 0) return out(5, 'BAA: Sensitivity Tier Mismatch', "Vendor '" + v + "' BAA covers " + REGISTRY[v].join(', ') + ' only, not ' + sens + ' data.');
-    }
-    L[4].st = applied ? 'pass' : 'skip';
-    L[5].st = 'skip';
-    return out(0);
-  }
-
-  var form = $('#pgForm');
-  var STATE = { role: 'nurse', purpose: 'TREATMENT', tool: 'call_llm', vendor: 'chatgpt', patient: 'P001' };
-  var OPTS = { role: Object.keys(ROLES), purpose: Object.keys(PURPOSES), tool: TOOLS, vendor: VENDOR_OPTS, patient: Object.keys(PATIENTS) };
-  function label(name, v) { return name === 'patient' ? v + ' · ' + PATIENTS[v][0] + ' · ' + PATIENTS[v][1].toLowerCase() : v; }
-  $$('.seg', form).forEach(function (fs) {
-    var name = fs.getAttribute('data-name');
-    fs.setAttribute('aria-label', name); fs.innerHTML = OPTS[name].map(function (v, i) {
-      var id = 'pg-' + name + '-' + i;
-      return '<input type="radio" name="' + name + '" id="' + id + '" value="' + v + '"' + (STATE[name] === v ? ' checked' : '') + '><label for="' + id + '">' + esc(label(name, v)) + '</label>';
-    }).join('');
-  });
-  var pay = $('#pgPayload'), just = $('#pgJust');
-  pay.value = 'Summarize the visit for Jane Doe, DOB 04/12/1961, MRN 4482913. Callback 314-555-0142.';
-  var PRESETS = [
-    { role: 'nurse', purpose: 'TREATMENT', tool: 'call_llm', vendor: 'chatgpt', patient: 'P001', just: '', payload: 'Summarize the visit for Jane Doe, DOB 04/12/1961, MRN 4482913. Callback 314-555-0142.' },
-    { role: 'billing_staff', purpose: 'PAYMENT', tool: 'log_clinical_note', vendor: 'none', patient: 'P001', just: 'claim denial follow-up', payload: 'Pt reports improved symptoms.' },
-    { role: 'researcher', purpose: 'RESEARCH', tool: 'query_patient_record', vendor: 'none', patient: 'P002', just: 'IRB study 22-104', payload: '' },
-    { role: 'physician', purpose: 'TREATMENT', tool: 'query_patient_record', vendor: 'none', patient: 'P003', just: '', payload: '' }
-  ];
-  $$('[data-preset]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var p = PRESETS[+b.getAttribute('data-preset')];
-      ['role', 'purpose', 'tool', 'vendor', 'patient'].forEach(function (k) { var r = form.querySelector('input[name=' + k + '][value="' + p[k] + '"]'); if (r) r.checked = true; });
-      just.value = p.just; pay.value = p.payload; evaluate(true);
-    });
-  });
-  var lastKey = '', layerTimers = [];
-  function read() {
-    var q = {};
-    ['role', 'purpose', 'tool', 'vendor', 'patient'].forEach(function (k) { q[k] = (form.querySelector('input[name=' + k + ']:checked') || {}).value; });
-    q.just = just.value; q.payload = pay.value; return q;
-  }
-  function hl(s) { return esc(s).replace(/\u0001([A-Z-]+)\u0002/g, '<mark>[$1]</mark>'); }
-  function evaluate(animate) {
-    var q = read(), r = check(q), key = JSON.stringify(q);
-    var vEl = $('#pgVerdict');
-    vEl.className = 'verdict ' + (r.blocked ? 'no' : 'ok');
-    if (key !== lastKey && motion) { vEl.classList.remove('flash'); void vEl.offsetWidth; vEl.classList.add('flash'); }
-    $('#pgBig').textContent = r.blocked ? 'BLOCKED' : 'ALLOWED';
-    $('#pgWhy').innerHTML = r.blocked ? '<b>' + esc(r.rule) + '</b>' + esc(r.reason) : '<b>All checks passed</b>' + (r.phi && r.phi.types.length ? 'Lower-confidence PHI was still masked in safe_payload.' : 'The agent may go ahead.');
-    var ol = $('#pgLayers');
-    layerTimers.forEach(clearTimeout); layerTimers = [];
-    ol.innerHTML = r.L.map(function (l, i) {
-      var lab = { pass: 'PASS', fail: 'BLOCK', skip: 'N/A', wait: '-' }[l.st];
-      return '<li class="' + (animate && motion ? 'wait' : l.st) + '" data-st="' + l.st + '"><span class="no">L' + (i + 1) + '</span><span>' + l.n + ' <span style="color:var(--ink-3);font-size:12.5px">· ' + l.d + '</span></span><span class="st">' + lab + '</span></li>';
-    }).join('');
-    if (animate && motion) $$('li', ol).forEach(function (li, i) { layerTimers.push(setTimeout(function () { li.className = li.getAttribute('data-st'); }, 90 * i)); });
-    var safe = r.phi ? r.phi.red : q.payload;
-    $('#pgSafe').innerHTML = safe ? hl(safe) : '<span style="color:var(--ink-3)">(empty payload)</span>';
-    var log = { ts: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), role: q.role, purpose: q.purpose, tool: q.tool, vendor: q.vendor === 'none' ? null : q.vendor, decision: r.blocked ? 'BLOCKED' : 'ALLOWED', layer: r.layer || null, rule: r.rule || null, risk: r.phi ? +r.phi.risk.toFixed(2) : 0 };
-    $('#pgLog').textContent = JSON.stringify(log);
-    lastKey = key;
-  }
-  form.addEventListener('change', function () { evaluate(true); });
-  var inT; [pay, just].forEach(function (el) { el.addEventListener('input', function () { clearTimeout(inT); inT = setTimeout(function () { evaluate(false); }, 120); }); });
-  evaluate(false);
 
 
 })();

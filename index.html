@@ -202,23 +202,23 @@
       <article class="proj">
         <div class="text">
           <h3><a href="https://github.com/itsnmills/detection-engineering-lab" rel="noopener">Detection Engineering Lab</a></h3>
-          <p>Five Sigma rules for Linux auth.log, each mapped to a MITRE ATT&amp;CK technique and tested with malicious, benign and known-miss samples.</p>
-          <p>I ran them against 584 lines of real OpenSSH and sudo logs from Ubuntu 24.04, which turned up 4 bugs in my parser that I fixed. The attack simulation is a script I wrote, so it proves the pipeline works, not that it would catch a real intruder.</p>
+          <p>Five Sigma rules for Linux auth.log, each mapped to a MITRE ATT&amp;CK technique and tested with malicious, benign and known-miss samples. Real OpenSSH and sudo logs from Ubuntu 24.04 turned up 4 bugs in my parser.</p>
+          <p>Then I ran the converted queries in Splunk. They matched my own matcher, except the brute-force query missed two attacks it caught: a burst split across Splunk's 2-minute buckets, and failures hidden in one "message repeated" line. I wrote a sliding-window version that catches both.</p>
           <a class="more" href="https://github.com/itsnmills/detection-engineering-lab" rel="noopener">View on GitHub</a>
         </div>
         <figure class="shot">
-          <div class="frame"><pre><span class="h">$ python3 tests/run_tests.py</span>
-<span class="h">== 4. Attack simulation</span>
-  <span class="ok">PASS</span>  all 88 simulation lines parsed with no extraction gaps
-  <span class="ok">PASS</span>  alerts match ground truth exactly (6 expected)
-  <span class="ok">PASS</span>  every attack step was detected
-<span class="h">== 5. Real captures (Ubuntu 24.04 sshd/sudo/shadow-utils)</span>
-  <span class="ok">PASS</span>  default/ssh_bruteforce.log: 111 events parsed, 0 unparseable
-  <span class="ok">PASS</span>  default/ssh_bruteforce.log: alerts match the reviewed expectations
-  <span class="ok">PASS</span>  default/sudo.log: 132 events parsed, 0 unparseable
+          <div class="frame"><pre><span class="h">$ make splunk</span>
+Splunk 10.0.13, 591 lines indexed from 10 files
+<span class="h">== 1. Fields: TA-detlab-linux-auth vs detlab/parser.py</span>
+  <span class="ok">PASS</span>  default/sudo.log: 132 of 132 lines extract the same fields
   ...
-<span class="h">== 6. Splunk conversion (optional)</span>
-  <span class="skip">SKIP</span>  sigma-cli not found; conversion NOT checked</pre></div>
+<span class="h">== 3. Edge cases</span>
+  <span class="ok">PASS</span>  bucket_boundary.log: converted: Splunk 0, expected 0
+  <span class="ok">PASS</span>  bucket_boundary.log: tuned: Splunk 1, expected 1
+  <span class="ok">PASS</span>  repeated_summary.log: converted: Splunk 0, expected 0
+  <span class="ok">PASS</span>  repeated_summary.log: tuned: Splunk 1, expected 1
+
+ALL SPLUNK CHECKS PASSED</pre></div>
         </figure>
       </article>
 

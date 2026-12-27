@@ -2,7 +2,7 @@
 
 Personal site, live at [itsnmills.github.io](https://itsnmills.github.io).
 
-I'm Noah Mills, in St. Louis. I hold Security+, Network+, A+, Project+, ITIL 4 Foundation and AWS Cloud Practitioner, and I finish a B.S. in Information Technology at WGU in December 2026.
+I'm Noah Mills, in St. Louis. I hold Security+, Network+, A+, Project+, ITIL 4 Foundation and AWS Cloud Practitioner, and I have a B.S. in Information Technology from WGU, finished in December 2026.
 
 The site covers what I build to learn the work. That is a [cloud access review analyzer](https://github.com/itsnmills/cloud-iam-access-review-analyzer), [guardrails for AI agents](https://github.com/itsnmills/Strands-PHI-Guardrails-Demo) with a playground that runs in the browser, a [practice trust lab](https://github.com/itsnmills/practice-trust-lab) and a [small practice security kit](https://github.com/itsnmills/small-practice-security-kit).
 

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festivall, a guide to electronic music festivals | Noah Mills</title>
+<meta name="description" content="How I built and run festivall.pro: sourced festival data, a year builder, a trip planner, and an AI chat that gets checked before anyone reads it.">
+<meta property="og:title" content="Festivall, a guide to electronic music festivals">
+<meta property="og:description" content="How I built and run festivall.pro: sourced festival data, a year builder, a trip planner, and an AI chat that gets checked before anyone reads it.">
+<meta property="og:image" content="https://itsnmills.github.io/writeups/img/festivall/home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0d0e'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='bold' fill='%23f3f0e9' text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  (function () { try { var t = localStorage.getItem('nm-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+<style>
+  :root {
+    --paper: #0d0d0e;
+    --paper-2: #17171a;
+    --ink: #ebe8e1;
+    --ink-60: rgba(235,232,225,.72);
+    --ink-40: rgba(235,232,225,.46);
+    --rule: rgba(255,255,255,.1);
+    --rule-strong: rgba(255,255,255,.22);
+    --accent: #ff6a33;
+    --sans: "Geist", -apple-system, Helvetica, Arial, sans-serif;
+    --serif: "Geist", -apple-system, Helvetica, Arial, sans-serif;
+    --code: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --paper: #f5f3ee;
+    --paper-2: #ece9e1;
+    --ink: #16150f;
+    --ink-60: rgba(22,21,15,.74);
+    --ink-40: rgba(22,21,15,.5);
+    --rule: rgba(20,18,12,.12);
+    --rule-strong: rgba(20,18,12,.4);
+    --accent: #c9400f;
+    color-scheme: light;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper); color: var(--ink); font-family: var(--sans);
+    font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: var(--paper); }
+  a { color: inherit; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+
+  .page { max-width: 740px; margin: 0 auto; padding: 40px 24px 72px; }
+
+  .back {
+    display: inline-block; font-family: var(--code); font-size: 12px;
+    text-transform: uppercase; letter-spacing: .08em; color: var(--ink-60);
+    text-decoration: none; margin-bottom: 28px;
+  }
+  .back:hover { color: var(--accent); }
+
+  .kicker {
+    font-family: var(--code); font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: .09em; color: var(--ink-40); margin-bottom: 10px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4.2vw, 40px);
+    letter-spacing: -.02em; line-height: 1.12;
+  }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 16px;
+    font-family: var(--code); font-size: 12.5px; color: var(--ink-60);
+    padding-bottom: 20px; border-bottom: 1px solid var(--rule-strong);
+  }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .sev-chip {
+    display: inline-block; background: var(--accent); color: var(--paper);
+    padding: 2px 9px; border-radius: 4px; font-weight: 600;
+  }
+
+  .lede {
+    margin-top: 20px; font-size: 15px; color: var(--ink-60); max-width: 66ch;
+  }
+
+  article h2 {
+    font-family: var(--serif); font-weight: 600; font-size: 22px;
+    letter-spacing: -.01em; margin: 42px 0 12px;
+  }
+  article h3 {
+    font-family: var(--serif); font-weight: 600; font-size: 16.5px;
+    margin: 22px 0 8px;
+  }
+  article p { margin: 12px 0; max-width: 66ch; }
+  article ul, article ol { margin: 12px 0 12px 22px; max-width: 64ch; }
+  article li { margin: 6px 0; }
+  article code {
+    font-family: var(--code); font-size: .88em; background: var(--paper-2);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  article pre {
+    background: #141310; color: #e8e3d6; font-family: var(--code);
+    font-size: 12.5px; line-height: 1.6; padding: 16px 18px; border-radius: 8px;
+    overflow-x: auto; margin: 14px 0;
+  }
+  article pre code { background: none; padding: 0; color: inherit; }
+
+  figure { margin: 20px 0; }
+  figure img {
+    width: 100%; display: block; border-radius: 8px;
+    border: 1px solid var(--rule-strong);
+  }
+  figcaption {
+    font-family: var(--code); font-size: 12px; color: var(--ink-40);
+    margin-top: 8px; text-align: center;
+  }
+
+  .vector {
+    font-family: var(--code); font-size: 13px; background: var(--paper-2);
+    padding: 10px 14px; border-radius: 6px; display: inline-block; margin: 10px 0;
+  }
+
+  footer {
+    margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule-strong);
+    font-size: 13px; color: var(--ink-60);
+  }
+  footer p { margin: 8px 0; max-width: 68ch; }
+  footer .sig {
+    margin-top: 20px; font-family: var(--code); font-size: 11.5px; color: var(--ink-40);
+  }
+
+  /* wider pictures than text */
+  .wide { width: min(1040px, calc(100vw - 48px)); margin: 28px 0 28px 50%; transform: translateX(-50%); }
+  .phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .phones figure { margin: 0; }
+  figure img { height: auto; }
+  .phones img { border-radius: 16px; }
+  @media (max-width: 760px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  figcaption { line-height: 1.5; }
+  .go { display: inline-block; margin-top: 24px; padding: 10px 18px; border-radius: 10px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
+  .go:hover { background: var(--accent); color: var(--paper); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html#projects">&larr; itsnmills.github.io</a>
+
+  <div class="kicker">Project &middot; live since October 2026</div>
+  <h1>Festivall, a guide to electronic music festivals</h1>
+
+  <div class="meta">
+    <span>Site: <b><a href="https://festivall.pro" rel="noopener">festivall.pro</a></b></span>
+    <span>Covers: <b>68 US festivals, 34 abroad</b></span>
+    <span>Pages: <b>1,600+</b></span>
+    <span>Role: <b>Founder</b></span>
+  </div>
+
+  <p class="lede">
+    Picking a festival usually means a promoter's sales page, a few old Reddit threads and a
+    group chat that never decides. I wanted one place that tells you what a festival is
+    like, what it costs, who's playing and where each of those facts came from. Then I
+    kept going, and it turned into a trip planner too.
+  </p>
+
+  <a class="go" href="https://festivall.pro" rel="noopener">Open festivall.pro</a>
+
+  <figure class="wide">
+    <img src="img/festivall/home.jpg" width="1600" height="1075" alt="Festivall home page. A search box asks What are you looking for, beside a map of the US with festivals lit up on it.">
+    <figcaption>The home page. Search takes a festival, a sound or a city.</figcaption>
+  </figure>
+
+  <article>
+
+    <h2>What you can do on it</h2>
+    <p>
+      Each festival has a guide with tickets, lineup, travel, weather, rules and who should
+      skip it. More than 1,100 artists have a page that shows where they're booked. You can
+      put festivals side by side, see which ones clash, let a group vote, and keep set
+      times on your phone for when the signal dies.
+    </p>
+
+    <figure class="wide">
+      <img src="img/festivall/guide.jpg" width="1600" height="1075" loading="lazy" alt="The EDC Las Vegas guide, with 2027 dates, ticket price, the lineup by sound, and lines for who should go and who should skip it.">
+      <figcaption>A guide. "Skip if" is there because no promoter will tell you that part.</figcaption>
+    </figure>
+
+    <p>
+      The year builder does the planning for you. Give it the artists you want, your home state and
+      a ticket budget, and it finds the best set of festivals with no overlapping dates. It
+      searches the combinations in your browser instead of guessing. A festival with no
+      price on record never gets picked when you set a budget, because nobody could say
+      whether it fits.
+    </p>
+
+    <figure class="wide">
+      <img src="img/festivall/year.jpg" width="1600" height="1075" loading="lazy" alt="The year builder with four artists picked and a route across the US between the festivals it chose.">
+      <figcaption>Four artists in, a year of festivals out.</figcaption>
+    </figure>
+
+    <h2>My favorite part: season, trips and the forum</h2>
+    <p>
+      The season and trip planner is my favorite thing I've built here, along with the forum
+      where people can review festivals and share with each other. Reading about a festival
+      is useful. Planning the whole year and hearing from people who went is why I'd come
+      back. It runs on my private copy of the site and isn't open to the public yet. The
+      pictures use a made-up account.
+    </p>
+
+    <div class="wide phones">
+      <figure><img src="img/festivall/trip.jpg" width="585" height="1140" loading="lazy" alt="A trip page for Lights All Night in Dallas, with the dates, the usual weather, a map, and the next thing to do."><figcaption>A trip, with the next thing to do on top</figcaption></figure>
+      <figure><img src="img/festivall/night.jpg" width="585" height="1140" loading="lazy" alt="The night screen: who is playing now, who is next, and a warning that the next set starts 10 minutes before the current one ends."><figcaption>The night screen, which works offline</figcaption></figure>
+      <figure><img src="img/festivall/forum.jpg" width="585" height="1140" loading="lazy" alt="The festivall forum, with starter topics for EDC Las Vegas, Electric Forest, Movement and CRSSD."><figcaption>The forum, sorted by festival</figcaption></figure>
+      <figure><img src="img/festivall/chat.jpg" width="585" height="1140" loading="lazy" alt="The chat answers which day Lights All Night starts, with the gate time, the price and seven sources."><figcaption>The chat, with its sources</figcaption></figure>
+    </div>
+
+    <p>
+      <b>Season.</b> One page for every festival you're going to, with what's next and what's
+      due for each. Your notes and plans are the same on every device.
+    </p>
+    <p>
+      <b>Trips.</b> A trip holds your ticket, the way there, hotels, budget, packing list and
+      set times. You can type "booked it, $600" and it files that in the right place. For a
+      drive, it works out the route on your device and helps you find a town to sleep in
+      halfway.
+    </p>
+    <p>
+      <b>Forum.</b> Every festival gets a board, so people can review the ones they went to,
+      ask questions and share plans with others. An AI model reads each post before it goes up. If the model doesn't
+      answer, the post waits. In a test on 390 made-up posts it stopped 206 of 215 bad ones
+      and none of the good ones. The questions were tuned on those same posts though, so I
+      don't count that as a fair test yet.
+    </p>
+    <p>
+      <b>Crews.</b> Friends join from a link, and whoever comes by link waits until a member
+      says they know them. Crews can split costs, cars and rooms.
+    </p>
+    <p>
+      <b>Chat.</b> The AI writes a full draft, then code compares the prices, dates and names
+      in it with Festivall's own records. A wrong value gets corrected or the answer gets
+      rewritten before you see it. It can fill in a trip for you, but nothing is saved until
+      you press Save.
+    </p>
+
+    <h2>Every fact has to say where it came from</h2>
+    <p>
+      The data lives in plain text files, one per festival. A value needs a source, the date
+      it was checked, and a label that says whether it's official, reported, from the
+      community or an estimate. If a value has no source and isn't marked as an estimate
+      with a reason, the check fails and the site doesn't build.
+    </p>
+    <p>
+      The same check flags ticket prices that are more than 30 days old. Lineups and prices
+      change all the time, so stale data is the problem I fight most. The site rebuilds
+      every night to keep dates and countdowns right.
+    </p>
+
+    <h2>Accounts and private data</h2>
+    <p>
+      Identity and access is the work I want to do, so I was picky about this part. You sign in with
+      Google or an eight-digit code by email, so there's no password for me to lose. You can
+      see your signed-in devices and end any of them, download everything the account holds,
+      or delete it.
+    </p>
+    <p>
+      Private details like notes, plans and names are encrypted with AES-256-GCM, and each
+      account has its own key. My server holds the key that unlocks those, so that a new
+      phone gets everything back. So nobody can
+      read those details in a stolen copy of the database without that key. It doesn't mean I could never read it, and I'd rather say
+      that than imply otherwise.
+    </p>
+
+    <h2>How it gets built</h2>
+    <p>
+      I decide what gets built, set the rules for how, try it on my own phone and say yes or
+      no before anything goes live. A lot of the job is catching what's wrong with something
+      that looks finished.
+    </p>
+    <p>
+      The rules are enforced by the pipeline and not by trust. No change reaches the live
+      site until the checks pass, including a scan for leaked keys. The Cloudflare deploy
+      token sits in its own job, which never installs the project's packages, so a bad
+      package can't read it.
+    </p>
+    <p>
+      The site is Next.js and TypeScript, exported as static files on Cloudflare Pages.
+      Accounts, chat and the forum are Cloudflare Workers with D1 databases.
+    </p>
+
+    <h2>What's next</h2>
+    <p>
+      Opening accounts to everyone, then trips and crews with them. Real hotel prices come
+      after that. For now the planner shows an area average and says that's what it is.
+    </p>
+
+  </article>
+
+  <footer>
+    <p>
+      Festivall is independent. No festival pays to be listed or ranked. The code is in a
+      private repo, and I'm happy to walk through it.
+      <a href="mailto:itsnmills@gmail.com">itsnmills@gmail.com</a>
+    </p>
+    <p class="sig">&copy; 2026 Noah Mills &middot; <a href="../index.html">itsnmills.github.io</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

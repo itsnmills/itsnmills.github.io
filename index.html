@@ -173,9 +173,22 @@
 
     <section id="projects" aria-labelledby="projects-h">
       <h2 id="projects-h">Projects</h2>
-      <p class="lede">All of it runs on made-up data. I'm learning small healthcare IT, so most of it is aimed at a clinic with no security team.</p>
+      <p class="lede">Festivall is live. The labs run on made-up data. I'm learning small healthcare IT, so most of them are aimed at a clinic with no security team.</p>
 
       <article class="proj">
+        <div class="text">
+          <h3><a href="writeups/festivall.html">Festivall</a></h3>
+          <p>A live guide to electronic music festivals that I founded and run. It covers 100+ festivals and 1,100+ artists, and facts show their source and the date they were checked.</p>
+          <p>You can compare festivals, build a year around your artists and budget, and vote with your group. I've also built a trip planner, crews that split costs, an AI chat, a forum and encrypted accounts, which open next.</p>
+          <a class="more" href="writeups/festivall.html" style="margin-right: 22px">Read the write-up</a>
+          <a class="more" href="https://festivall.pro" rel="noopener">Visit festivall.pro</a>
+        </div>
+        <figure class="shot">
+          <div class="frame zoomable"><img src="img/festivall-list.jpg" width="1400" height="941" alt="The Festivall list: a map of 68 US festivals with prices, a price slider, and each festival's wristband in a list by month."></div>
+        </figure>
+      </article>
+
+      <article class="proj flip">
         <div class="text">
           <h3><a href="https://github.com/itsnmills/service-desk-lab" rel="noopener">Service Desk Lab</a></h3>
           <p>osTicket in front of a Samba AD domain on my own server. I worked tickets for new hires, lockouts, access changes and offboarding, and wrote a runbook for each.</p>
@@ -187,7 +200,7 @@
         </figure>
       </article>
 
-      <article class="proj flip">
+      <article class="proj">
         <div class="text">
           <h3><a href="https://github.com/itsnmills/practice-trust-lab" rel="noopener">Practice Trust Lab</a></h3>
           <p>A fake clinic in Docker. It has a Samba Active Directory domain, three joined machines, file shares and a mock EHR. A Python collector checks it against HIPAA-mapped rules and writes dated evidence packets that hold no patient data.</p>
@@ -199,7 +212,7 @@
         </figure>
       </article>
 
-      <article class="proj">
+      <article class="proj flip">
         <div class="text">
           <h3><a href="https://github.com/itsnmills/detection-engineering-lab" rel="noopener">Detection Engineering Lab</a></h3>
           <p>Five Sigma rules for Linux auth.log, each mapped to a MITRE ATT&amp;CK technique and tested with malicious, benign and known-miss samples. Real OpenSSH and sudo logs from Ubuntu 24.04 turned up 4 bugs in my parser.</p>
@@ -222,7 +235,7 @@ ALL SPLUNK CHECKS PASSED</pre></div>
         </figure>
       </article>
 
-      <article class="proj flip">
+      <article class="proj">
         <div class="text">
           <h3><a href="writeups/juice-shop-sqli.html">SQL injection write-up</a></h3>
           <p>OWASP Juice Shop in a local Docker container. I wrote up its login SQL injection like a disclosure report, with a CVSS 3.1 score, screenshots, and steps I reproduced twice from a clean container.</p>
